@@ -762,24 +762,14 @@ summary:hover {
   color: var(--muted);
   margin: 0.5rem 0 1.2rem;
 }
-.blank pre {
-  font:
-    1.05rem/1.55 Georgia,
-    serif;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  background: #fff;
-  padding: 1.2rem;
-  border: 1px solid var(--line);
-}
+
 .tools {
   display: flex;
   gap: 0.8rem;
   flex-wrap: wrap;
   align-items: center;
 }
-.tools a,
-.tools button {
+.tools a {
   display: inline-block;
   cursor: pointer;
   color: white;
@@ -790,16 +780,7 @@ summary:hover {
   border-radius: 0.25rem;
   text-decoration: none;
 }
-.tools button {
-  color: var(--green);
-  background: transparent;
-}
-.blank summary {
-  cursor: pointer;
-  color: var(--green);
-  padding: 0.9rem 0;
-  font-weight: 600;
-}
+
 .formslink {
   margin: 1.4rem 0;
 }

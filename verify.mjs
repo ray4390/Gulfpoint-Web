@@ -1,3 +1,4 @@
+import { forms } from "./templates.mjs";
 import { readFile, readdir, lstat } from "node:fs/promises";
 import { resolve, join, dirname, relative } from "node:path";
 import { reviewed } from "./review.mjs";
@@ -35,7 +36,17 @@ for (const name of names) {
       ),
     "Unexpected Pages content",
   );
-  const bytes = await readFile(file, "utf8");
+  let bytes = await readFile(file, "utf8");
+  if (name.replaceAll("\\", "/") === "assembly/templates/index.html") {
+    assert.equal(forms.length, 4);
+    for (const [, , url] of forms) {
+      assert(
+        /^https:\/\/docs\.google\.com\/document\/d\/[\w-]{44}\/edit$/.test(url),
+      );
+      assert.equal(bytes.split('href="' + url + '"').length, 2);
+      bytes = bytes.replace('href="' + url + '"', "data-verified-blank");
+    }
+  }
   assert(
     !/Offline rehearsal|\.pdf\b|docs\.google|\/edit(?:[?#"']|$)|%PDF-|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/i.test(
       bytes,

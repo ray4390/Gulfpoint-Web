@@ -1,3 +1,4 @@
+import { forms } from "./templates.mjs";
 import { mkdir, writeFile, copyFile, readdir } from "node:fs/promises";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -483,38 +484,21 @@ async function generate(destination, releases, sample = false, legacy = []) {
         hero(
           "General Assembly",
           "Legislative templates",
-          "Download an editable copy or copy the text into your editor. Replace every bracketed instruction. Only the submission desk can accept a filing.",
+          "Open a template in Google Docs. Choose File → Make a copy to start your own draft. Replace the bracketed instructions before filing.",
         ) +
         '<div class="forms">' +
-        [
-          ["Bill", "Propose a law.", "Title of the measure"],
-          [
-            "Resolution",
-            "State a decision or position of the Assembly.",
-            "Resolution title",
-          ],
-          [
-            "Amendment",
-            "Supply the complete revised text of the measure.",
-            "Replacement title",
-          ],
-          [
-            "Popular measure",
-            "Prepare an initiative or referendum for certification.",
-            "Title of the measure",
-          ],
-        ]
+        forms
           .map(
-            ([kind, help, title]) =>
+            ([kind, help, url]) =>
               '<article class="blank"><h2>' +
-              kind +
+              esc(kind) +
               "</h2><p>" +
-              help +
-              '</p><div class="tools" data-blank="' +
-              kind +
-              '"></div><details><summary>Preview text</summary><pre>[' +
-              title +
-              "]\n\n[Insert the approved introductory or enacting language.]\n\nSection 1.  [Heading]\n1.  [Insert the exact text of the provision.]\n    (a) [Subsection]\n        (1) [Paragraph]</pre></details></article>",
+              esc(help) +
+              '</p><div class="tools"><a href="' +
+              url +
+              '" aria-label="Open ' +
+              esc(kind) +
+              ' in Google Docs">Open in Google Docs ↗</a></div></article>',
           )
           .join("") +
         "</div>",
@@ -531,7 +515,7 @@ async function generate(destination, releases, sample = false, legacy = []) {
       ) +
       (sample
         ? ""
-        : '<p class="formslink"><a href="templates/index.html">Download legislative templates →</a></p>') +
+        : '<p class="formslink"><a href="templates/index.html">Open legislative templates →</a></p>') +
       listing(journals, back, true),
     "journal",
   );
