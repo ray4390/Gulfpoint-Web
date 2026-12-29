@@ -741,3 +741,65 @@ summary:hover {
     break-inside: avoid;
   }
 }
+
+.forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.6rem 2.5rem;
+  margin: 2rem 0 4rem;
+  align-items: start;
+}
+.blank {
+  border-top: 2px solid var(--navy);
+  padding: 1rem 0;
+  min-width: 0;
+}
+.blank h2 {
+  font: normal 1.9rem var(--serif);
+  margin: 0;
+}
+.blank p {
+  color: var(--muted);
+  margin: 0.5rem 0 1.2rem;
+}
+.blank pre {
+  font:
+    1.05rem/1.55 Georgia,
+    serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #fff;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+}
+.tools {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tools a,
+.tools button {
+  display: inline-block;
+  cursor: pointer;
+  color: white;
+  background: var(--green);
+  border: 1px solid var(--green);
+  padding: 0.6rem 0.9rem;
+  font: 600 0.96rem/1.4 system-ui;
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+.tools button {
+  color: var(--green);
+  background: transparent;
+}
+.blank summary {
+  cursor: pointer;
+  color: var(--green);
+  padding: 0.9rem 0;
+  font-weight: 600;
+}
+.formslink {
+  margin: 1.4rem 0;
+}

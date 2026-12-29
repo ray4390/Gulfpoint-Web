@@ -475,6 +475,51 @@ async function generate(destination, releases, sample = false, legacy = []) {
         "Find legislation, follow a measure through the General Assembly and read the authorized text.",
       ) + listing(rows, back),
   );
+  if (!sample)
+    await html(
+      "assembly/templates/",
+      "Legislative templates",
+      () =>
+        hero(
+          "General Assembly",
+          "Legislative templates",
+          "Download an editable copy or copy the text into your editor. Replace every bracketed instruction. Only the submission desk can accept a filing.",
+        ) +
+        '<div class="forms">' +
+        [
+          ["Bill", "Propose a law.", "Title of the measure"],
+          [
+            "Resolution",
+            "State a decision or position of the Assembly.",
+            "Resolution title",
+          ],
+          [
+            "Amendment",
+            "Supply the complete revised text of the measure.",
+            "Replacement title",
+          ],
+          [
+            "Popular measure",
+            "Prepare an initiative or referendum for certification.",
+            "Title of the measure",
+          ],
+        ]
+          .map(
+            ([kind, help, title]) =>
+              '<article class="blank"><h2>' +
+              kind +
+              "</h2><p>" +
+              help +
+              '</p><div class="tools" data-blank="' +
+              kind +
+              '"></div><details><summary>Preview text</summary><pre>[' +
+              title +
+              "]\n\n[Insert the approved introductory or enacting language.]\n\nSection 1.  [Heading]\n1.  [Insert the exact text of the provision.]\n    (a) [Subsection]\n        (1) [Paragraph]</pre></details></article>",
+          )
+          .join("") +
+        "</div>",
+      "templates",
+    );
   await html(
     "assembly/",
     "Assembly Journal",
@@ -483,7 +528,11 @@ async function generate(destination, releases, sample = false, legacy = []) {
         "General Assembly",
         "Assembly Journal",
         "Read public proceedings by term, including attendance, motions, votes and decisions.",
-      ) + listing(journals, back, true),
+      ) +
+      (sample
+        ? ""
+        : '<p class="formslink"><a href="templates/index.html">Download legislative templates →</a></p>') +
+      listing(journals, back, true),
     "journal",
   );
 }

@@ -103,3 +103,39 @@ if (form) {
   window.addEventListener("hashchange", anchor);
   window.addEventListener("pageshow", filter);
 }
+
+// Generate only the blank form shown here. No uploads, accounts or tracking.
+for (const bar of document.querySelectorAll("[data-blank]")) {
+  const article = bar.closest("article");
+  const text = article.querySelector("pre").textContent;
+  const lines = text.split("\n").map((line, i) => {
+    const depth = line.length - line.trimStart().length;
+    return (
+      "\\pard\\sl360\\slmult1\\li" +
+      depth * 90 +
+      (i === 0 ? "\\qc\\b\\fs30 " : i === 4 ? "\\b\\fs24 " : "\\b0\\fs24 ") +
+      line.trimStart().replace(/[\\{}]/g, "\\$&") +
+      "\\par"
+    );
+  });
+  const rtf =
+    "{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Times New Roman;}}\\f0 " +
+    lines.join("\n") +
+    "}";
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([rtf], { type: "application/rtf" }));
+  link.download = "Gulfpoint " + bar.dataset.blank + ".rtf";
+  link.textContent = "Download RTF";
+  const button = document.createElement("button");
+  button.textContent = "Copy text";
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch {
+      article.querySelector("details").open = true;
+      button.textContent = "Select text below";
+    }
+  });
+  bar.append(link, button);
+}
