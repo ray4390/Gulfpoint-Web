@@ -30,7 +30,7 @@ for (const name of names) {
   if (stat.isDirectory()) continue;
   assert(
     stat.isFile() &&
-      /^(?:index\.html|index\.json|style\.css|search\.js|assembly\/(?:status\.json|(?:[1-9]\d*\/(?:(?:edition|ab|ar|n|o)-[1-9]\d*\/)?)?index\.html))$/.test(
+      /^(?:index\.html|index\.json|style\.css|search\.js|assembly\/(?:status\.json|templates\/index\.html|(?:[1-9]\d*\/(?:(?:edition|ab|ar|n|o)-[1-9]\d*\/)?)?index\.html))$/.test(
         name.replaceAll("\\", "/"),
       ),
     "Unexpected Pages content",
