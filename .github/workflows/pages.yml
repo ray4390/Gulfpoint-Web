@@ -16,8 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node --test review.test.mjs
       - run: node build.mjs
-      - run: test "$(cat _site/index.json)" = "[]" && grep -q "No records published yet" _site/index.html
+      - run: node verify.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push'
         with:

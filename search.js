@@ -1,13 +1,105 @@
-const field=document.querySelector('#search')
-const rows=[...document.querySelectorAll('[data-record]')]
-function filter(){
- const query=field.value.trim().toLocaleLowerCase()
- let count=0
- for(const row of rows){
- row.hidden=!row.textContent.toLocaleLowerCase().includes(query)
- if(!row.hidden)count++
- }
- document.querySelector('#count').textContent=count===1?'1 record':count+' records'
+// No queries or reader activity leave the page.
+const form = document.querySelector("[data-search]");
+if (form) {
+  const input = form.querySelector("#search");
+  const summary = document.querySelector("#count");
+  const reset = form.querySelector("#reset");
+  const empty = document.querySelector("#none");
+  const noun = summary.dataset.noun;
+  const normalize = (s) =>
+    s
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/\p{Mark}/gu, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const rows = Array.from(
+    document.querySelectorAll("[data-record]"),
+    (item) => {
+      const text = normalize(
+        [
+          item.textContent.replaceAll("·", " "),
+          item.dataset.words,
+          item.dataset.kind,
+          item.dataset.status,
+          item.dataset.term,
+        ].join(" "),
+      ).replace(/\b(ab|ar|n|o)(\d+)\b/g, "$1 $2");
+      return { item, text };
+    },
+  );
+  const selects = Array.from(form.querySelectorAll("select"));
+  const singular = { entries: "entry", journals: "journal", records: "record" }[
+    noun
+  ];
+  function filter() {
+    const textQuery = normalize(input.value);
+    const phrases = [];
+    const words = textQuery
+      .replace(
+        /\b(ab|ar|n|o|term|chapter|edition|version|sitting)\s*(\d+)\b/g,
+        (_, key, value) => {
+          phrases.push(key + " " + value);
+          return " ";
+        },
+      )
+      .split(" ")
+      .filter(Boolean);
+    let count = 0;
+    for (const { item, text } of rows) {
+      const matches =
+        phrases.every((phrase) =>
+          (" " + text + " ").includes(" " + phrase + " "),
+        ) &&
+        words.every((w) =>
+          /^\d+$/.test(w)
+            ? (" " + text + " ").includes(" " + w + " ")
+            : text.includes(w),
+        ) &&
+        selects.every(
+          (select) => !select.value || item.dataset[select.id] === select.value,
+        );
+      item.hidden = !matches;
+      if (matches) count++;
+    }
+    const active =
+      input.value.length > 0 || selects.some((select) => select.value);
+    summary.textContent = rows.length
+      ? count +
+        (active ? " of " + rows.length : "") +
+        " " +
+        (rows.length === 1 ? singular : noun)
+      : active
+        ? "No published " + noun + " to search."
+        : "";
+    reset.hidden = !active;
+    empty.hidden = !!count || !rows.length;
+  }
+  function clear() {
+    input.value = "";
+    for (const select of selects) select.value = "";
+    filter();
+    input.focus();
+  }
+  input.addEventListener("input", filter);
+  for (const select of selects) select.addEventListener("change", filter);
+  reset.addEventListener("click", clear);
+  form.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      clear();
+    }
+  });
+  function anchor() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    if (target.hidden && target.hasAttribute("data-record")) clear();
+    if (target.hasAttribute("data-record"))
+      target.scrollIntoView({ block: "start" });
+  }
+  form.hidden = false;
+  filter();
+  anchor();
+  window.addEventListener("hashchange", anchor);
+  window.addEventListener("pageshow", filter);
 }
-field.addEventListener('input',filter)
-filter()
