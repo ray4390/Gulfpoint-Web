@@ -21,3 +21,5 @@ A Clerk approves the exact public journal through Gulfpoint Services after check
 Keep private keys, work files, private history, documents and PDFs out of this repository and its history. Only the public verifier belongs in assembly-reader.pub. A protected viewing copy is linked only after separate authorization. Its permission can be withdrawn independently. The approved references themselves are permanent.
 
 The offline rehearsal entry point marks every page and cannot feed the command-line publication build. Tests create their own temporary identities and output directories.
+
+The Assembly's black-and-white masthead is stored in [assembly-stamp.png](assembly-stamp.png). Document templates reference the immutable revision of this artwork. The mark identifies the issuing office and does not attest to passage.
